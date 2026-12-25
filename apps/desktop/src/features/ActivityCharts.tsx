@@ -34,7 +34,7 @@ export function ActivityCharts({ client, feed, snapshot }: Props) {
   const [span, setSpan] = useState<number | null>(null);
 
   return (
-    <section aria-labelledby="activity-heading">
+    <section className="panel" aria-labelledby="activity-heading">
       <div className="activity-header">
         <h2 id="activity-heading">Activity</h2>
         <div role="group" aria-label="Time range" className="ranges">

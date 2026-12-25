@@ -41,6 +41,36 @@ test('labels simulated readings, and only those', async () => {
   expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
 });
 
+test('draws window buttons only when the system draws no title bar', async () => {
+  const { unmount } = render(<App client={clientWith()} />);
+  expect(await screen.findByRole('heading', { level: 1, name: 'Headroom' })).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
+  unmount();
+
+  const close = vi.fn(() => Promise.resolve());
+  const { frame } = createSimulatedClient('light', { hasFrame: true });
+  if (!frame) throw new Error('The simulated client has no frame');
+  render(<App client={clientWith({ frame: { ...frame, close } })} />);
+  await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+  expect(close).toHaveBeenCalledOnce();
+});
+
+test('the window can still be closed when the core cannot start', async () => {
+  const { frame } = createSimulatedClient('light', { hasFrame: true });
+  const getOverview = () => Promise.reject(new Error('no core'));
+  render(<App client={clientWith({ frame, getOverview })} />);
+  await screen.findByRole('alert');
+  expect(screen.getByRole('button', { name: 'Close' })).toBeVisible();
+});
+
+test('the maximize button follows the state of the window', async () => {
+  const { frame } = createSimulatedClient('light', { hasFrame: true });
+  render(<App client={clientWith({ frame })} />);
+  await userEvent.click(screen.getByRole('button', { name: 'Maximize' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Restore' }));
+  expect(screen.getByRole('button', { name: 'Maximize' })).toBeVisible();
+});
+
 test('quick successive choices build on each other', async () => {
   const requests: WorkloadId[][] = [];
   const replies: ((overview: Overview) => void)[] = [];

@@ -31,6 +31,14 @@ test('activities can be chosen with the keyboard', async ({ page }) => {
   await expect(gaming).toBeChecked();
 });
 
+test('the page scrolls from the keyboard while the title bar stays in place', async ({ page }) => {
+  await page.goto('/?frame=windows');
+  await expect(page.getByRole('heading', { name: 'This computer', exact: true })).toBeAttached();
+  await page.keyboard.press('End');
+  await expect(page.getByRole('heading', { name: 'This computer', exact: true })).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Close' })).toBeInViewport();
+});
+
 test('history shows a value under the pointer', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Week' }).click();
@@ -82,14 +90,16 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }) => {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.setViewportSize({ width: 480, height: 800 });
-      await page.goto(`/?scenario=${scenario}`);
+      await page.goto(`/?scenario=${scenario}&frame=windows`);
       await expect(page.getByRole('heading', { name: 'This computer', exact: true })).toBeVisible();
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations).toEqual([]);
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      const overflow = await page.evaluate(() =>
+        [document.documentElement, ...document.querySelectorAll('main')].map(
+          (element) => element.scrollWidth - element.clientWidth,
+        ),
       );
-      expect(overflow).toBe(0);
+      expect(overflow).toEqual([0, 0]);
     });
   }
 }

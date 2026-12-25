@@ -64,8 +64,9 @@ fit. See [ADR 0003](adr/0003-hardware-sensors.md).
 
 ## Security
 
-- The window can only listen for events and call the commands in `src-tauri/src/commands.rs`. It has
-  no file, shell or network access.
+- The window can only listen for events and call the commands in `src-tauri/src/commands.rs`. On
+  Windows it can also minimize, maximize and close itself, because the interface draws the title bar.
+  See [ADR 0007](adr/0007-window-frame.md). It has no file, shell or network access.
 - The content security policy blocks remote content.
 - The app runs without administrator rights. Code that needs them belongs in a separate, narrow
   process.
