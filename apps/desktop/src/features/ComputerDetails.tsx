@@ -12,7 +12,7 @@ export function ComputerDetails({ feed, snapshot }: { feed: LiveFeed; snapshot: 
   const busiest = Math.max(0, ...cores.map((core) => core.use));
 
   return (
-    <section aria-labelledby="details-heading">
+    <section className="panel" aria-labelledby="details-heading">
       <h2 id="details-heading">This computer</h2>
       <dl className="details">
         {componentsOf(snapshot, 'cpu').map((cpu) => {

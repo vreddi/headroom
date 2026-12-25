@@ -38,7 +38,7 @@ export function WorkloadPicker({ client, overview, onChange }: Props) {
   }
 
   return (
-    <section>
+    <section className="panel">
       <fieldset className="workloads">
         <legend>
           <h2>What are you using this computer for?</h2>

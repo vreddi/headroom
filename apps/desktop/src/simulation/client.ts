@@ -1,4 +1,4 @@
-import type { HeadroomClient } from '../client/client';
+import type { HeadroomClient, WindowFrame } from '../client/client';
 import type {
   History,
   HistoryPoint,
@@ -34,12 +34,13 @@ export function isScenarioName(name: string | null): name is ScenarioName {
  */
 export function createSimulatedClient(
   scenario: ScenarioName,
-  { intervalMs = 1_000, isPatchy = false } = {},
+  { intervalMs = 1_000, isPatchy = false, hasFrame = false } = {},
 ): HeadroomClient {
   let current = scenarios[scenario];
   const observe = () => ({ ...current, snapshot: vary(current.snapshot, Date.now()) });
   return {
     simulated: true,
+    frame: hasFrame ? simulateFrame() : null,
     getOverview: () => Promise.resolve(observe()),
     getHistory: (component, metric, spanMs) => {
       const latest = current.snapshot.measurements.find(
@@ -60,6 +61,28 @@ export function createSimulatedClient(
       }, intervalMs);
       return Promise.resolve(() => {
         clearInterval(timer);
+      });
+    },
+  };
+}
+
+/** Shows the Windows title bar in a browser, where only its maximize button has an effect. */
+function simulateFrame(): WindowFrame {
+  let isMaximized = false;
+  const listeners = new Set<(isMaximized: boolean) => void>();
+  return {
+    minimize: () => Promise.resolve(),
+    toggleMaximize: () => {
+      isMaximized = !isMaximized;
+      for (const listener of listeners) listener(isMaximized);
+      return Promise.resolve();
+    },
+    close: () => Promise.resolve(),
+    onMaximized: (listener) => {
+      listeners.add(listener);
+      listener(isMaximized);
+      return Promise.resolve(() => {
+        listeners.delete(listener);
       });
     },
   };

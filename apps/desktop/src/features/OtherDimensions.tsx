@@ -10,7 +10,7 @@ const NAMES: Record<Dimension, string> = {
 /** The dimensions that have no scoring method yet, and what each one is waiting for. */
 export function OtherDimensions({ assessments }: { assessments: Assessment[] }) {
   return (
-    <section aria-labelledby="dimensions-heading">
+    <section className="panel" aria-labelledby="dimensions-heading">
       <h2 id="dimensions-heading">Not scored yet</h2>
       <div className="dimensions">
         {assessments

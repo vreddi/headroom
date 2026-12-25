@@ -10,7 +10,7 @@ export function HeadroomSummary({ overview }: { overview: Overview }) {
   const { outcome } = headroom;
 
   return (
-    <section className="summary" aria-labelledby="summary-heading">
+    <section className="panel summary" aria-labelledby="summary-heading">
       <div>
         <h2 id="summary-heading">{headroom.summary}</h2>
         {outcome.status === 'scored' && (

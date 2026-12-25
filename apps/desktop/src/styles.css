@@ -1,7 +1,9 @@
 :root {
   color-scheme: light dark;
-  --ground: #f1f4f8;
-  --room: #ffffff;
+  /* From back to front: the window, a panel on it, and a surface inset in a panel. */
+  --ground: #e3e9f1;
+  --panel: #ffffff;
+  --room: #edf2f8;
   --ink: #16263b;
   --ink-quiet: #52617a;
   --line: #d3dbe6;
@@ -19,8 +21,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: #101a28;
-    --room: #18263a;
+    --ground: #080e17;
+    --panel: #111b2a;
+    --room: #1b2a3f;
     --ink: #e8eef7;
     --ink-quiet: #a3b2c8;
     --line: #2e405a;
@@ -52,12 +55,97 @@ ul {
   list-style: none;
 }
 
-main {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 4rem;
+/* Window. The title bar stays put and everything else scrolls beneath it. */
+
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.title-bar {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  height: 2.75rem;
+  padding-left: 1rem;
+  user-select: none;
+}
+
+/* Windows treats this area as a real title bar, so dragging and double-clicking work as usual. */
+.title-bar[data-framed='true'] {
+  app-region: drag;
+}
+
+.window-buttons {
+  display: flex;
+  app-region: no-drag;
+}
+
+.window-buttons button {
   display: grid;
-  gap: 3rem;
+  place-items: center;
+  width: 46px;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.window-buttons button:hover {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.window-buttons button:active {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+/* The red that Windows uses for every close button. */
+.window-buttons button:last-child:hover {
+  background: #c42b1c;
+  color: #ffffff;
+}
+
+.window-buttons button:last-child:active {
+  background: #b3271a;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-gutter: stable;
+  padding: 0 0 0.5rem 0.5rem;
+  display: grid;
+  /* Stops growing on very wide windows, where related things would end up far apart. */
+  grid-template-columns: minmax(0, 100rem);
+  place-content: start center;
+  gap: 0.5rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+main::-webkit-scrollbar {
+  width: 0.75rem;
+}
+
+main::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink-quiet) 45%, transparent) content-box;
+}
+
+main::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ink-quiet);
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 12px;
+  background: var(--panel);
 }
 
 h2 {
@@ -72,12 +160,11 @@ h3 {
 }
 
 .wordmark {
-  justify-self: start;
-  padding-top: 0.3rem;
-  border-top: 3px solid var(--clear);
-  font-size: 1rem;
-  font-weight: 650;
-  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .quiet,
@@ -87,9 +174,12 @@ h3 {
 }
 
 .simulated {
+  flex: none;
+  margin: 0 0.75rem 0.5rem 0.5rem;
   padding: 0.4rem 1rem;
+  border-radius: 8px;
   background: var(--ink);
-  color: var(--ground);
+  color: var(--panel);
   text-align: center;
   font-size: 0.875rem;
 }
@@ -97,7 +187,8 @@ h3 {
 .notice {
   padding: 0.75rem 1rem;
   border: 1px solid var(--building);
-  border-radius: 8px;
+  border-radius: 12px;
+  background: var(--panel);
 }
 
 :focus-visible {
@@ -143,6 +234,7 @@ h3 {
 }
 
 .gauge {
+  align-content: start;
   display: grid;
   gap: 0.5rem;
   width: 8.5rem;
@@ -164,7 +256,7 @@ h3 {
   overflow: hidden;
   background: var(--room);
   border-top: 4px solid var(--state);
-  border-radius: 4px 4px 10px 10px;
+  border-radius: 4px 4px 12px 12px;
 }
 
 .gauge-fill {
@@ -241,29 +333,55 @@ thead th {
 }
 
 .choice {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
   min-height: 2.25rem;
-  padding: 0.25rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  padding: 0.25rem 1rem;
+  border-radius: 999px;
   background: var(--room);
-  cursor: pointer;
+  transition: background-color 120ms;
 }
 
 .choice:hover {
-  border-color: var(--ink-quiet);
+  background: color-mix(in srgb, var(--ink) 10%, var(--room));
 }
 
 .choice:has(:checked) {
-  border-color: var(--clear);
-  box-shadow: inset 0 0 0 1px var(--clear);
+  background: var(--ink);
+  color: var(--panel);
 }
 
+.choice:has(:checked):hover {
+  background: color-mix(in srgb, var(--ink) 88%, var(--panel));
+}
+
+.choice:has(:focus-visible) {
+  outline: 2px solid var(--clear);
+  outline-offset: 2px;
+}
+
+/* The whole pill is the checkbox. */
 .choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
-  accent-color: var(--clear);
+  opacity: 0;
+  cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  .choice {
+    border: 1px solid ButtonBorder;
+  }
+
+  .choice:has(:checked) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
 }
 
 .contention {
@@ -327,14 +445,16 @@ thead th {
 
 .ranges {
   display: flex;
-  gap: 0.25rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: var(--room);
 }
 
 .ranges button {
-  min-height: 2rem;
-  padding: 0 0.85rem;
+  min-height: 1.75rem;
+  padding: 0 0.9rem;
   border: 0;
-  border-radius: 6px;
+  border-radius: 999px;
   background: none;
   color: var(--ink-quiet);
   font: inherit;
@@ -346,14 +466,13 @@ thead th {
 }
 
 .ranges button[aria-pressed='true'] {
-  background: var(--room);
-  color: var(--ink);
-  box-shadow: 0 0 0 1px var(--line);
+  background: var(--ink);
+  color: var(--panel);
 }
 
 .charts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem 2.5rem;
   margin-top: 1rem;
 }
@@ -526,7 +645,15 @@ thead th {
   color: var(--clear);
 }
 
+/* Four charts in one, two or four columns, so that none is left alone on a row. */
+@media (min-width: 96rem) {
+  .charts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 44rem) {
+  .charts,
   .summary,
   .details > div {
     grid-template-columns: minmax(0, 1fr);
@@ -543,7 +670,8 @@ thead th {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gauge-fill {
+  .gauge-fill,
+  .choice {
     transition: none;
   }
 

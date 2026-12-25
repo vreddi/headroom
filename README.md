@@ -35,7 +35,8 @@ pnpm dev        # the interface alone in a browser, with simulated readings
 ```
 
 In the browser, pick a situation with `?scenario=light`, `starting`, `contended` or `unmeasured`. Add
-`&signal=patchy` to see how the charts handle readings that stop and resume.
+`&signal=patchy` to see how the charts handle readings that stop and resume, or `&frame=windows` to see
+the title bar the app draws on Windows.
 
 ## Check your work
 

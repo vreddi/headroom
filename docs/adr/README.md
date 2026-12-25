@@ -11,5 +11,6 @@ Don't rewrite an accepted decision; add a new one that replaces it, and link bot
 | [0004: Telemetry retention](0004-telemetry-retention.md)  | Accepted                          |
 | [0005: Graphics connector](0005-graphics-connector.md)    | Accepted                          |
 | [0006: Live motion](0006-live-motion.md)                  | Accepted                          |
+| [0007: Window frame](0007-window-frame.md)                | Accepted                          |
 
 Use these headings: **Context**, **Decision**, **Consequences**.
