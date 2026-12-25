@@ -1,0 +1,368 @@
+{
+  "snapshot": {
+    "capturedAt": 1767268800000,
+    "components": [
+      {
+        "id": "cpu",
+        "kind": "cpu",
+        "name": "Simulated 8-core processor"
+      },
+      {
+        "id": "cpu:0",
+        "kind": "cpuCore",
+        "name": "Thread 0"
+      },
+      {
+        "id": "cpu:1",
+        "kind": "cpuCore",
+        "name": "Thread 1"
+      },
+      {
+        "id": "cpu:2",
+        "kind": "cpuCore",
+        "name": "Thread 2"
+      },
+      {
+        "id": "cpu:3",
+        "kind": "cpuCore",
+        "name": "Thread 3"
+      },
+      {
+        "id": "cpu:4",
+        "kind": "cpuCore",
+        "name": "Thread 4"
+      },
+      {
+        "id": "cpu:5",
+        "kind": "cpuCore",
+        "name": "Thread 5"
+      },
+      {
+        "id": "cpu:6",
+        "kind": "cpuCore",
+        "name": "Thread 6"
+      },
+      {
+        "id": "cpu:7",
+        "kind": "cpuCore",
+        "name": "Thread 7"
+      },
+      {
+        "id": "cpu:8",
+        "kind": "cpuCore",
+        "name": "Thread 8"
+      },
+      {
+        "id": "cpu:9",
+        "kind": "cpuCore",
+        "name": "Thread 9"
+      },
+      {
+        "id": "cpu:10",
+        "kind": "cpuCore",
+        "name": "Thread 10"
+      },
+      {
+        "id": "cpu:11",
+        "kind": "cpuCore",
+        "name": "Thread 11"
+      },
+      {
+        "id": "cpu:12",
+        "kind": "cpuCore",
+        "name": "Thread 12"
+      },
+      {
+        "id": "cpu:13",
+        "kind": "cpuCore",
+        "name": "Thread 13"
+      },
+      {
+        "id": "cpu:14",
+        "kind": "cpuCore",
+        "name": "Thread 14"
+      },
+      {
+        "id": "cpu:15",
+        "kind": "cpuCore",
+        "name": "Thread 15"
+      },
+      {
+        "id": "memory",
+        "kind": "memory",
+        "name": "Memory"
+      },
+      {
+        "id": "storage:C:\\",
+        "kind": "storage",
+        "name": "C:\\"
+      },
+      {
+        "id": "gpu:simulated",
+        "kind": "gpu",
+        "name": "Simulated graphics card"
+      }
+    ],
+    "measurements": [
+      {
+        "component": "cpu",
+        "metric": "utilization",
+        "value": 69.75
+      },
+      {
+        "component": "cpu:0",
+        "metric": "utilization",
+        "value": 69.0
+      },
+      {
+        "component": "cpu:1",
+        "metric": "utilization",
+        "value": 72.0
+      },
+      {
+        "component": "cpu:2",
+        "metric": "utilization",
+        "value": 75.0
+      },
+      {
+        "component": "cpu:3",
+        "metric": "utilization",
+        "value": 78.0
+      },
+      {
+        "component": "cpu:4",
+        "metric": "utilization",
+        "value": 64.0
+      },
+      {
+        "component": "cpu:5",
+        "metric": "utilization",
+        "value": 67.0
+      },
+      {
+        "component": "cpu:6",
+        "metric": "utilization",
+        "value": 70.0
+      },
+      {
+        "component": "cpu:7",
+        "metric": "utilization",
+        "value": 73.0
+      },
+      {
+        "component": "cpu:8",
+        "metric": "utilization",
+        "value": 76.0
+      },
+      {
+        "component": "cpu:9",
+        "metric": "utilization",
+        "value": 79.0
+      },
+      {
+        "component": "cpu:10",
+        "metric": "utilization",
+        "value": 65.0
+      },
+      {
+        "component": "cpu:11",
+        "metric": "utilization",
+        "value": 68.0
+      },
+      {
+        "component": "cpu:12",
+        "metric": "utilization",
+        "value": 71.0
+      },
+      {
+        "component": "cpu:13",
+        "metric": "utilization",
+        "value": 74.0
+      },
+      {
+        "component": "cpu:14",
+        "metric": "utilization",
+        "value": 77.0
+      },
+      {
+        "component": "cpu:15",
+        "metric": "utilization",
+        "value": 63.0
+      },
+      {
+        "component": "memory",
+        "metric": "capacity",
+        "value": 34359738368.0
+      },
+      {
+        "component": "memory",
+        "metric": "used",
+        "value": 30494267801.6
+      },
+      {
+        "component": "storage:C:\\",
+        "metric": "capacity",
+        "value": 1073741824000.0
+      },
+      {
+        "component": "storage:C:\\",
+        "metric": "used",
+        "value": 442381631488.0
+      },
+      {
+        "component": "gpu:simulated",
+        "metric": "utilization",
+        "value": 39.0
+      },
+      {
+        "component": "gpu:simulated",
+        "metric": "capacity",
+        "value": 17179869184.0
+      },
+      {
+        "component": "gpu:simulated",
+        "metric": "used",
+        "value": 10093173145.6
+      },
+      {
+        "component": "gpu:simulated",
+        "metric": "temperature",
+        "value": 48.0
+      }
+    ],
+    "gaps": [
+      {
+        "kind": "cpu",
+        "metric": "temperature",
+        "reason": "Windows doesn't share processor temperature without a hardware sensor driver."
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "dimension": "headroom",
+      "methodology": "headroom/0.2",
+      "outcome": {
+        "status": "scored",
+        "score": 11,
+        "confidence": "low",
+        "limiting": "memory"
+      },
+      "summary": "You're close to the limit. Your memory is the tightest resource, with 11% free.",
+      "evidence": [
+        {
+          "resource": "cpu",
+          "component": "cpu",
+          "usedPercent": 72.75,
+          "freePercent": 27.25,
+          "pressure": "building",
+          "samples": 60
+        },
+        {
+          "resource": "memory",
+          "component": "memory",
+          "usedPercent": 88.75,
+          "freePercent": 11.25,
+          "pressure": "tight",
+          "samples": 60
+        },
+        {
+          "resource": "gpu",
+          "component": "gpu:simulated",
+          "usedPercent": 39.5,
+          "freePercent": 60.5,
+          "pressure": "clear",
+          "samples": 60
+        },
+        {
+          "resource": "gpuMemory",
+          "component": "gpu:simulated",
+          "usedPercent": 58.75,
+          "freePercent": 41.25,
+          "pressure": "clear",
+          "samples": 60
+        }
+      ],
+      "missing": [
+        {
+          "what": "Drive speed",
+          "why": "Headroom doesn't collect this yet."
+        }
+      ]
+    },
+    {
+      "dimension": "health",
+      "methodology": null,
+      "outcome": {
+        "status": "insufficientEvidence"
+      },
+      "summary": "Judging your hardware needs temperature and drive wear readings.",
+      "evidence": [],
+      "missing": [
+        {
+          "what": "Processor temperature",
+          "why": "Windows doesn't share processor temperature without a hardware sensor driver."
+        },
+        {
+          "what": "Drive wear",
+          "why": "Headroom doesn't collect this yet."
+        }
+      ]
+    },
+    {
+      "dimension": "capability",
+      "methodology": null,
+      "outcome": {
+        "status": "insufficientEvidence"
+      },
+      "summary": "Rating how powerful this computer is needs a benchmark.",
+      "evidence": [],
+      "missing": [
+        {
+          "what": "Benchmark results",
+          "why": "Headroom doesn't run benchmarks yet."
+        }
+      ]
+    },
+    {
+      "dimension": "stability",
+      "methodology": null,
+      "outcome": {
+        "status": "insufficientEvidence"
+      },
+      "summary": "Rating reliability needs a long run under heavy load.",
+      "evidence": [],
+      "missing": [
+        {
+          "what": "Sustained load results",
+          "why": "Headroom doesn't run stress tests yet."
+        }
+      ]
+    }
+  ],
+  "contention": [
+    {
+      "resource": "cpu",
+      "workloads": [
+        "gameDevelopment",
+        "agenticCoding"
+      ],
+      "pressure": "building",
+      "explanation": "Game development and Agentic AI coding compete for the processor. With 27% free, starting more of this work may slow everything down."
+    },
+    {
+      "resource": "memory",
+      "workloads": [
+        "gameDevelopment",
+        "agenticCoding"
+      ],
+      "pressure": "tight",
+      "explanation": "Game development and Agentic AI coding compete for memory. Only 11% is free, so starting more of this work is likely to cause slowdowns."
+    }
+  ],
+  "activeWorkloads": [
+    "gameDevelopment",
+    "agenticCoding"
+  ],
+  "historyError": null
+}

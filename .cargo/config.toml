@@ -1,0 +1,4 @@
+[env]
+# Where ts-rs and the scenario generator write the TypeScript side of the contract.
+TS_RS_EXPORT_DIR = { value = "apps/desktop/src/contracts/generated", relative = true }
+HEADROOM_SCENARIO_DIR = { value = "apps/desktop/src/simulation/scenarios", relative = true }

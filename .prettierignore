@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+target/
+dist/
+coverage/
+playwright-report/
+test-results/
+apps/desktop/src-tauri/gen/
+# Written by `cargo test`.
+apps/desktop/src/contracts/generated/
+apps/desktop/src/simulation/scenarios/

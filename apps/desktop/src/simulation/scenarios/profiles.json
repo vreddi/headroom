@@ -1,0 +1,206 @@
+[
+  {
+    "id": "gaming",
+    "name": "Gaming",
+    "demands": [
+      {
+        "resource": "gpu",
+        "demand": "critical",
+        "reason": "Frame rate usually follows the graphics processor."
+      },
+      {
+        "resource": "gpuMemory",
+        "demand": "significant",
+        "reason": "High-resolution textures that don't fit cause stutter."
+      },
+      {
+        "resource": "cpu",
+        "demand": "significant",
+        "reason": "Simulation and draw calls limit high frame rates."
+      },
+      {
+        "resource": "memory",
+        "demand": "significant",
+        "reason": "Large worlds stream assets through memory."
+      }
+    ]
+  },
+  {
+    "id": "gameDevelopment",
+    "name": "Game development",
+    "demands": [
+      {
+        "resource": "cpu",
+        "demand": "critical",
+        "reason": "Shader and code compilation use every available core."
+      },
+      {
+        "resource": "memory",
+        "demand": "critical",
+        "reason": "Editors and parallel compile jobs each hold large working sets."
+      },
+      {
+        "resource": "gpu",
+        "demand": "significant",
+        "reason": "The editor viewport renders in real time."
+      },
+      {
+        "resource": "gpuMemory",
+        "demand": "significant",
+        "reason": "Uncompressed source assets stay resident."
+      },
+      {
+        "resource": "storage",
+        "demand": "significant",
+        "reason": "Builds and asset imports read and write constantly."
+      }
+    ]
+  },
+  {
+    "id": "softwareDevelopment",
+    "name": "Software development",
+    "demands": [
+      {
+        "resource": "cpu",
+        "demand": "critical",
+        "reason": "Builds and test suites run in parallel."
+      },
+      {
+        "resource": "memory",
+        "demand": "significant",
+        "reason": "Language servers, containers and browsers add up."
+      },
+      {
+        "resource": "storage",
+        "demand": "significant",
+        "reason": "Dependency trees contain many small files."
+      }
+    ]
+  },
+  {
+    "id": "agenticCoding",
+    "name": "Agentic AI coding",
+    "demands": [
+      {
+        "resource": "memory",
+        "demand": "critical",
+        "reason": "Each agent brings its own tools, servers and builds."
+      },
+      {
+        "resource": "cpu",
+        "demand": "critical",
+        "reason": "Agents build and test at the same time as each other."
+      },
+      {
+        "resource": "storage",
+        "demand": "significant",
+        "reason": "Parallel checkouts multiply file activity."
+      }
+    ]
+  },
+  {
+    "id": "localInference",
+    "name": "Local AI inference",
+    "demands": [
+      {
+        "resource": "gpuMemory",
+        "demand": "critical",
+        "reason": "A model that doesn't fit runs many times slower."
+      },
+      {
+        "resource": "gpu",
+        "demand": "critical",
+        "reason": "Token generation runs on the graphics processor."
+      },
+      {
+        "resource": "memory",
+        "demand": "significant",
+        "reason": "Layers that don't fit on the graphics card spill here."
+      }
+    ]
+  },
+  {
+    "id": "rendering",
+    "name": "3D modeling and rendering",
+    "demands": [
+      {
+        "resource": "gpu",
+        "demand": "critical",
+        "reason": "Most modern renderers run on the graphics processor."
+      },
+      {
+        "resource": "gpuMemory",
+        "demand": "critical",
+        "reason": "A scene has to fit to render at full speed."
+      },
+      {
+        "resource": "cpu",
+        "demand": "significant",
+        "reason": "Simulation and some renderers use every core."
+      },
+      {
+        "resource": "memory",
+        "demand": "significant",
+        "reason": "Dense scenes hold large geometry."
+      }
+    ]
+  },
+  {
+    "id": "videoEditing",
+    "name": "Video editing",
+    "demands": [
+      {
+        "resource": "gpu",
+        "demand": "significant",
+        "reason": "Effects and encoding are accelerated."
+      },
+      {
+        "resource": "cpu",
+        "demand": "significant",
+        "reason": "Some formats decode on the processor."
+      },
+      {
+        "resource": "memory",
+        "demand": "significant",
+        "reason": "Previews are cached in memory."
+      },
+      {
+        "resource": "storage",
+        "demand": "critical",
+        "reason": "High-bitrate footage has to stream without pauses."
+      }
+    ]
+  },
+  {
+    "id": "musicProduction",
+    "name": "Music production",
+    "demands": [
+      {
+        "resource": "cpu",
+        "demand": "critical",
+        "reason": "Audio must be processed before each buffer deadline."
+      },
+      {
+        "resource": "memory",
+        "demand": "significant",
+        "reason": "Sampled instruments load into memory."
+      }
+    ]
+  },
+  {
+    "id": "productivity",
+    "name": "General productivity",
+    "demands": [
+      {
+        "resource": "memory",
+        "demand": "significant",
+        "reason": "Browser tabs and office apps stay open together."
+      },
+      {
+        "resource": "cpu",
+        "demand": "significant",
+        "reason": "Video calls and busy pages need short bursts."
+      }
+    ]
+  }
+]

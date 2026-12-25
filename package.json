@@ -1,0 +1,35 @@
+{
+  "name": "headroom",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @headroom/desktop dev",
+    "app": "pnpm --filter @headroom/desktop tauri dev",
+    "app:build": "pnpm --filter @headroom/desktop tauri build",
+    "build": "pnpm --filter @headroom/desktop build",
+    "test": "pnpm --filter @headroom/desktop test",
+    "test:e2e": "pnpm --filter @headroom/desktop test:e2e",
+    "typecheck": "pnpm --filter @headroom/desktop typecheck",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write . && cargo fmt --all",
+    "format:check": "prettier --check . && cargo fmt --all --check",
+    "check:web": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "check:rust": "cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked",
+    "check": "pnpm format:check && pnpm check:web && pnpm check:rust"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

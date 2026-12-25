@@ -1,0 +1,18 @@
+[package]
+name = "headroom-assessment"
+description = "Interprets telemetry: dimensions, workloads and contention"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+headroom-telemetry.workspace = true
+serde.workspace = true
+ts-rs.workspace = true
+
+[lints]
+workspace = true

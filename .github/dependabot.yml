@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 3 }
+    groups:
+      cargo: { update-types: [minor, patch] }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 3 }
+    groups:
+      npm: { update-types: [minor, patch] }
+    ignore:
+      # Held until typescript-eslint supports it. See docs/adr/0002-technology-stack.md.
+      - dependency-name: typescript
+        versions: ['>=6.1']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

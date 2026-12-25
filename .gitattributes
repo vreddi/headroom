@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+Cargo.lock linguist-generated
+pnpm-lock.yaml linguist-generated
+apps/desktop/src/contracts/generated/** linguist-generated
+apps/desktop/src/simulation/scenarios/** linguist-generated

@@ -1,0 +1,26 @@
+[package]
+name = "headroom-runtime"
+description = "Telemetry orchestration and application services"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+headroom-assessment.workspace = true
+headroom-connectors.workspace = true
+headroom-storage.workspace = true
+headroom-telemetry.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

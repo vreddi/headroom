@@ -1,0 +1,327 @@
+{
+  "snapshot": {
+    "capturedAt": 1767268800000,
+    "components": [
+      {
+        "id": "cpu",
+        "kind": "cpu",
+        "name": "Simulated 8-core processor"
+      },
+      {
+        "id": "cpu:0",
+        "kind": "cpuCore",
+        "name": "Thread 0"
+      },
+      {
+        "id": "cpu:1",
+        "kind": "cpuCore",
+        "name": "Thread 1"
+      },
+      {
+        "id": "cpu:2",
+        "kind": "cpuCore",
+        "name": "Thread 2"
+      },
+      {
+        "id": "cpu:3",
+        "kind": "cpuCore",
+        "name": "Thread 3"
+      },
+      {
+        "id": "cpu:4",
+        "kind": "cpuCore",
+        "name": "Thread 4"
+      },
+      {
+        "id": "cpu:5",
+        "kind": "cpuCore",
+        "name": "Thread 5"
+      },
+      {
+        "id": "cpu:6",
+        "kind": "cpuCore",
+        "name": "Thread 6"
+      },
+      {
+        "id": "cpu:7",
+        "kind": "cpuCore",
+        "name": "Thread 7"
+      },
+      {
+        "id": "cpu:8",
+        "kind": "cpuCore",
+        "name": "Thread 8"
+      },
+      {
+        "id": "cpu:9",
+        "kind": "cpuCore",
+        "name": "Thread 9"
+      },
+      {
+        "id": "cpu:10",
+        "kind": "cpuCore",
+        "name": "Thread 10"
+      },
+      {
+        "id": "cpu:11",
+        "kind": "cpuCore",
+        "name": "Thread 11"
+      },
+      {
+        "id": "cpu:12",
+        "kind": "cpuCore",
+        "name": "Thread 12"
+      },
+      {
+        "id": "cpu:13",
+        "kind": "cpuCore",
+        "name": "Thread 13"
+      },
+      {
+        "id": "cpu:14",
+        "kind": "cpuCore",
+        "name": "Thread 14"
+      },
+      {
+        "id": "cpu:15",
+        "kind": "cpuCore",
+        "name": "Thread 15"
+      },
+      {
+        "id": "memory",
+        "kind": "memory",
+        "name": "Memory"
+      },
+      {
+        "id": "storage:C:\\",
+        "kind": "storage",
+        "name": "C:\\"
+      }
+    ],
+    "measurements": [
+      {
+        "component": "cpu",
+        "metric": "utilization",
+        "value": 20.75
+      },
+      {
+        "component": "cpu:0",
+        "metric": "utilization",
+        "value": 20.0
+      },
+      {
+        "component": "cpu:1",
+        "metric": "utilization",
+        "value": 23.0
+      },
+      {
+        "component": "cpu:2",
+        "metric": "utilization",
+        "value": 26.0
+      },
+      {
+        "component": "cpu:3",
+        "metric": "utilization",
+        "value": 29.0
+      },
+      {
+        "component": "cpu:4",
+        "metric": "utilization",
+        "value": 15.0
+      },
+      {
+        "component": "cpu:5",
+        "metric": "utilization",
+        "value": 18.0
+      },
+      {
+        "component": "cpu:6",
+        "metric": "utilization",
+        "value": 21.0
+      },
+      {
+        "component": "cpu:7",
+        "metric": "utilization",
+        "value": 24.0
+      },
+      {
+        "component": "cpu:8",
+        "metric": "utilization",
+        "value": 27.0
+      },
+      {
+        "component": "cpu:9",
+        "metric": "utilization",
+        "value": 30.0
+      },
+      {
+        "component": "cpu:10",
+        "metric": "utilization",
+        "value": 16.0
+      },
+      {
+        "component": "cpu:11",
+        "metric": "utilization",
+        "value": 19.0
+      },
+      {
+        "component": "cpu:12",
+        "metric": "utilization",
+        "value": 22.0
+      },
+      {
+        "component": "cpu:13",
+        "metric": "utilization",
+        "value": 25.0
+      },
+      {
+        "component": "cpu:14",
+        "metric": "utilization",
+        "value": 28.0
+      },
+      {
+        "component": "cpu:15",
+        "metric": "utilization",
+        "value": 14.0
+      },
+      {
+        "component": "memory",
+        "metric": "capacity",
+        "value": 34359738368.0
+      },
+      {
+        "component": "memory",
+        "metric": "used",
+        "value": 15032385536.0
+      },
+      {
+        "component": "storage:C:\\",
+        "metric": "capacity",
+        "value": 1073741824000.0
+      },
+      {
+        "component": "storage:C:\\",
+        "metric": "used",
+        "value": 442381631488.0
+      }
+    ],
+    "gaps": [
+      {
+        "kind": "cpu",
+        "metric": "temperature",
+        "reason": "Windows doesn't share processor temperature without a hardware sensor driver."
+      },
+      {
+        "kind": "gpu",
+        "metric": "utilization",
+        "reason": "No graphics processor was found."
+      },
+      {
+        "kind": "gpu",
+        "metric": "used",
+        "reason": "No graphics processor was found."
+      },
+      {
+        "kind": "gpu",
+        "metric": "temperature",
+        "reason": "No graphics processor was found."
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "dimension": "headroom",
+      "methodology": "headroom/0.2",
+      "outcome": {
+        "status": "insufficientEvidence"
+      },
+      "summary": "The work you selected depends on your graphics processor, which Headroom can't measure yet.",
+      "evidence": [
+        {
+          "resource": "cpu",
+          "component": "cpu",
+          "usedPercent": 23.75,
+          "freePercent": 76.25,
+          "pressure": "clear",
+          "samples": 60
+        },
+        {
+          "resource": "memory",
+          "component": "memory",
+          "usedPercent": 43.75,
+          "freePercent": 56.25,
+          "pressure": "clear",
+          "samples": 60
+        }
+      ],
+      "missing": [
+        {
+          "what": "Graphics processor use",
+          "why": "No graphics processor was found."
+        },
+        {
+          "what": "Graphics memory use",
+          "why": "No graphics processor was found."
+        }
+      ]
+    },
+    {
+      "dimension": "health",
+      "methodology": null,
+      "outcome": {
+        "status": "insufficientEvidence"
+      },
+      "summary": "Judging your hardware needs temperature and drive wear readings.",
+      "evidence": [],
+      "missing": [
+        {
+          "what": "Processor temperature",
+          "why": "Windows doesn't share processor temperature without a hardware sensor driver."
+        },
+        {
+          "what": "Graphics temperature",
+          "why": "No graphics processor was found."
+        },
+        {
+          "what": "Drive wear",
+          "why": "Headroom doesn't collect this yet."
+        }
+      ]
+    },
+    {
+      "dimension": "capability",
+      "methodology": null,
+      "outcome": {
+        "status": "insufficientEvidence"
+      },
+      "summary": "Rating how powerful this computer is needs a benchmark.",
+      "evidence": [],
+      "missing": [
+        {
+          "what": "Benchmark results",
+          "why": "Headroom doesn't run benchmarks yet."
+        }
+      ]
+    },
+    {
+      "dimension": "stability",
+      "methodology": null,
+      "outcome": {
+        "status": "insufficientEvidence"
+      },
+      "summary": "Rating reliability needs a long run under heavy load.",
+      "evidence": [],
+      "missing": [
+        {
+          "what": "Sustained load results",
+          "why": "Headroom doesn't run stress tests yet."
+        }
+      ]
+    }
+  ],
+  "contention": [],
+  "activeWorkloads": [
+    "gaming"
+  ],
+  "historyError": null
+}

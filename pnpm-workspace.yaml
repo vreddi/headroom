@@ -1,0 +1,5 @@
+packages:
+  - apps/*
+
+# Wait before adopting a new release, so a compromised version has time to be found.
+minimumReleaseAge: 1440

@@ -1,0 +1,36 @@
+[package]
+name = "headroom-connectors"
+description = "Platform and hardware connectors"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+headroom-telemetry.workspace = true
+sysinfo.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# The same version sysinfo uses, so it is compiled once.
+windows = { version = "0.62.2", features = [
+  "Wdk_Graphics_Direct3D",
+  "Win32_Foundation",
+  "Win32_Graphics_Dxgi_Common",
+  "Win32_System_Performance",
+] }
+
+# The workspace forbids `unsafe`. This crate only denies it, so that one module can call
+# Windows directly. See docs/adr/0005-graphics-connector.md.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+unwrap_used = "warn"
+dbg_macro = "deny"
+todo = "deny"
+undocumented_unsafe_blocks = "deny"
