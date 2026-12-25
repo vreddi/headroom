@@ -16,7 +16,7 @@ thiserror.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 # The same version sysinfo uses, so it is compiled once.
-windows = { version = "0.62.2", features = [
+windows = { version = "0.101.0", features = [
   "Wdk_Graphics_Direct3D",
   "Win32_Foundation",
   "Win32_Graphics_Dxgi_Common",
